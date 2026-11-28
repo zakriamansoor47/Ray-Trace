@@ -2,7 +2,7 @@
 #include <string>
 #include <sstream>
 #include <cstdio>
-#include <Color.h>
+#include <color.h>
 #include <cmath>
 #include <chrono>
 

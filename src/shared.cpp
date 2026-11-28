@@ -4,10 +4,10 @@
 //
 #include "shared.h"
 #include <icvar.h>
-#include <iserver.h>
-#include <schemasystem.h>
-#include <sourcehook/sourcehook.h>
-#include <sourcehook/sourcehook_impl.h>
+#include <engine2/inetworkgameserver.h>
+#include <engine2/inetworkserverservice.h>
+#include <engine2/networkgameserverbase.h>
+#include <schemasystem/schemasystem.h>
 
 namespace RayTracePlugin::shared
 {
@@ -27,16 +27,14 @@ namespace RayTracePlugin::shared
     CGameResourceService *g_pGameResourceServiceServer = nullptr;
     CGameConfig *g_pGameConfig = nullptr;
 
-    SourceHook::Impl::CSourceHookImpl source_hook_impl;
-    SourceHook::ISourceHook* source_hook = &source_hook_impl;
-
-    int source_hook_pluginid = 0;
-
-    CGlobalVars *getGlobalVars() {
-        INetworkGameServer *server = g_pNetworkServerService->GetIGameServer();
-        if (!server) return nullptr;
-        if (!g_pGlobalVars) g_pGlobalVars = server->GetGlobals();
-        return g_pNetworkServerService->GetIGameServer()->GetGlobals();
+    CGlobalVars* getGlobalVars()
+    {
+        CNetworkGameServerBase* server = g_pNetworkServerService->GetIGameServer();
+        if (!server)
+            return nullptr;
+        if (!g_pGlobalVars)
+            g_pGlobalVars = server->GetGlobals();
+        return server->GetGlobals();
     }
 
     bool g_bDetoursLoaded = false;

@@ -3,7 +3,7 @@
 // Copyright (c) 2025 slynxcz. All rights reserved.
 //
 #pragma once
-#include <KeyValues.h>
+#include <tier0/keyvalues.h>
 #include <string>
 #include <unordered_map>
 

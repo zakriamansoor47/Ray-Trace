@@ -3,10 +3,12 @@
 #include "shared.h"
 #include "dynlibutils/module.h"
 #include <entitysystem.h>
+#include <tier0/tier0_strtools.h>
 #include "igameevents.h"
-#include <iserver.h>
+#include <engine2/inetworkgameserver.h>
+#include <engine2/inetworkserverservice.h>
 #include "schemasystem/schemasystem.h"
-#include "schema/cgameresourceserviceserver.h"
+#include <engine2/igameresourceservice.h>
 #include "schema/plat.h"
 #include <filesystem>
 #include <cstdio>
@@ -18,20 +20,10 @@
 #include "log.h"
 #include "raytrace.h"
 
-#define VERSION_STRING "v1.0.14"
+#define VERSION_STRING "v1.0.2"
 #define BUILD_TIMESTAMP __DATE__ " " __TIME__
 
 PLUGIN_EXPOSE(RayTrace, RayTracePlugin::g_iPlugin);
-
-CGameEntitySystem* GameEntitySystem()
-{
-    return *reinterpret_cast<CGameEntitySystem**>((uintptr_t)(g_pGameResourceServiceServer) +
-        RayTracePlugin::shared::g_pGameConfig->GetOffset("GameEntitySystem"));
-}
-
-class GameSessionConfiguration_t
-{
-};
 
 namespace RayTracePlugin
 {
@@ -78,7 +70,11 @@ namespace RayTracePlugin
         }
 
         g_SMAPI->AddListener(this, this);
-        Listeners::InitListeners();
+        if (!Listeners::InitListeners())
+        {
+            V_strncpy(error, "Failed to initialize KHook listeners", static_cast<int>(maxlen));
+            return false;
+        }
 
         g_pCVar = shared::g_pCVar;
         ConVar_Register(FCVAR_RELEASE | FCVAR_CLIENT_CAN_EXECUTE | FCVAR_GAMEDLL);
@@ -116,7 +112,7 @@ namespace RayTracePlugin
         return nullptr;
     }
 
-    const char* IPlugin::GetAuthor() { return "Slynx, contributors"; }
+    const char* IPlugin::GetAuthor() { return "Slynx, SLAYER"; }
     const char* IPlugin::GetName() { return "RayTrace"; }
     const char* IPlugin::GetDescription() { return "RayTrace Metamod plugin for CS2 servers."; }
     const char* IPlugin::GetURL() { return "https://slynxdev.cz"; }

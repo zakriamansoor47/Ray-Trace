@@ -5,13 +5,16 @@
 #pragma once
 #include <icvar.h>
 #include <memory>
-#include <schemasystem.h>
+#include <schemasystem/schemasystem.h>
 #include <vector>
-#include <eiface.h>
+#include <engine2/isource2server.h>
+#include <engine2/ivengineserver2.h>
+#include <engine2/inetworkserverservice.h>
+#include <engine2/igameresourceservice.h>
+#include <networksystem/inetworkmessages.h>
 #include <gameconfig.h>
+#include <igameevents.h>
 #include <igameeventsystem.h>
-#include "schema/cgameresourceserviceserver.h"
-#include <sourcehook/sourcehook.h>
 
 class CGameEntitySystem;
 
@@ -33,15 +36,7 @@ namespace RayTracePlugin::shared
     extern CGameResourceService* g_pGameResourceServiceServer;
     extern CGameConfig *g_pGameConfig;
 
-    extern SourceHook::ISourceHook *source_hook;
-    extern int source_hook_pluginid;
-
     CGlobalVars* getGlobalVars();
 
     extern bool g_bDetoursLoaded;
 }
-
-#undef SH_GLOB_SHPTR
-#define SH_GLOB_SHPTR RayTracePlugin::shared::source_hook
-#undef SH_GLOB_PLUGPTR
-#define SH_GLOB_PLUGPTR RayTracePlugin::shared::source_hook_pluginid

@@ -1,17 +1,13 @@
 services:
   builder:
-    image: cmake-builder:latest
+    image: raytrace-builder:latest
     container_name: raytrace-dev
 
     build:
       context: ..
       dockerfile: docker/Dockerfile
 
-    stdin_open: true
-    tty: true
-
     volumes:
       - ..:/app/source
-      - ~/plugins/cs2-sdk:/opt/sdk
 
     working_dir: /app/source

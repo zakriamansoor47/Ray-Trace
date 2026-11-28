@@ -6,6 +6,7 @@ add_definitions(
     -DCOMPILER_GCC
     -DPLATFORM_64BITS
     -D_FILE_OFFSET_BITS=64
+    -DX64BITS
     -D_GLIBCXX_USE_CXX11_ABI=0
 )
 
@@ -28,7 +29,6 @@ set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,--exclude-libs=l
 
 set(LINK_LIBRARIES
     ${SOURCESDK_LIB}/linux64/libtier0.so
-    ${SOURCESDK_LIB}/linux64/tier1.a
     ${SOURCESDK_LIB}/linux64/interfaces.a
     ${SOURCESDK_LIB}/linux64/mathlib.a
     spdlog

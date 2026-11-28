@@ -4,7 +4,8 @@
 //
 #pragma once
 
-#include <eiface.h>
+#include <engine2/ivengineserver2.h>
+#include <tier0/buffer_string.h>
 #include <string>
 #include "shared.h"
 

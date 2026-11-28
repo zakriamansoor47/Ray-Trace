@@ -44,6 +44,8 @@ file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/protobufcompiler)
 
 add_custom_command(
         OUTPUT ${PROTO_OUTPUT}
+        # CSGO Protobufs ship a Valve-extended descriptor.proto (boxed_type, etc.).
+        # That path must come before the stock protobuf includes or protoc rejects options.
         COMMAND "${PROTOC_EXECUTABLE}" -I ${SOURCESDK_DIR}/thirdparty/protobuf-3.21.8/src --proto_path=${CSGO_PROTO_DIR} ${PROTO_PATHS} --cpp_out=${CMAKE_CURRENT_BINARY_DIR}/protobufcompiler ${PROTO_INPUT}
         COMMENT "Generating protobuf file"
 )

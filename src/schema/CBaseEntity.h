@@ -218,7 +218,7 @@ public:
 
     SCHEMA_FIELD(float, m_lastNetworkChange)
 
-    SCHEMA_FIELD_POINTER(CNetworkTransmitComponent, m_NetworkTransmitComponent)
+    SCHEMA_FIELD_POINTER(RayTracePlugin::CNetworkTransmitComponent, m_NetworkTransmitComponent)
 
     SCHEMA_FIELD_POINTER(char, m_iszDamageFilterName);
 
